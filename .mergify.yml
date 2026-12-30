@@ -1,0 +1,16 @@
+merge_protections_settings:
+  auto_merge_conditions: true
+
+merge_protections:
+  - name: code needs a review
+    if:
+      - base = main
+      - files ~= ^(?!docs/)
+    success_conditions:
+      - "#approved-reviews-by >= 1"
+
+queue_rules:
+  - name: default
+    merge_method: merge
+    merge_conditions:
+      - check-success = ci
